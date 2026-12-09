@@ -7,7 +7,7 @@
 [ext_resource type="ArrayOccluder3D" uid="uid://dn68y5pkjw35r" path="res://node_3d.occ" id="5_6pcg8"]
 [ext_resource type="PackedScene" uid="uid://cw4lg4mukc5j6" path="res://Desk.gltf" id="6_cyg1o"]
 [ext_resource type="PackedScene" uid="uid://cej87tcuunqui" path="res://window.gltf" id="8_uf5uw"]
-[ext_resource type="PackedScene" uid="uid://dy8vosmgwb6hf" path="res://radio.gltf" id="9_74kf8"]
+[ext_resource type="PackedScene" uid="uid://bwuljohngg6jj" path="res://radio.tscn" id="9_74kf8"]
 [ext_resource type="PackedScene" uid="uid://cye1htijff85u" path="res://player.tscn" id="9_olwjq"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b2xwe"]
@@ -45,7 +45,7 @@ albedo_texture = ExtResource("3_74kf8")
 albedo_texture = ExtResource("3_74kf8")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_vsfbm"]
-size = Vector3(5.8168335, 2.2664795, 4.6679688)
+size = Vector3(5.8168335, 2.2664795, 3.9354248)
 
 [node name="Node3D" type="Node3D" unique_id=413965623]
 
@@ -71,25 +71,19 @@ transform = Transform3D(0.8546795, 0, 0, 0, 0.73247665, 0, 0, 0, 0.93472904, 3.8
 transform = Transform3D(0.8546795, 0, 0, 0, 0.73247665, 0, 0, 0, 0.93472904, 3.8824518, 1.8473563, 10.208371)
 
 [node name="Sprite3D" type="Sprite3D" parent="house" unique_id=1495788837]
-transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -4.9976664, 2.8971143, -10.823071)
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -4.544359, 2.8971143, -10.823071)
 flip_h = true
 modulate = Color(0.5211406, 0.5211406, 0.5211405, 1)
 texture = ExtResource("2_olwjq")
 
 [node name="Sprite3D2" type="Sprite3D" parent="house" unique_id=782976277]
-transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -3.558099, 2.8971143, -10.823071)
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -3.1047916, 2.8971143, -10.823071)
 flip_h = true
 modulate = Color(0.5211406, 0.5211406, 0.5211405, 1)
 texture = ExtResource("2_olwjq")
 
 [node name="Sprite3D3" type="Sprite3D" parent="house" unique_id=686367551]
-transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -2.256463, 2.8971143, -10.823071)
-flip_h = true
-modulate = Color(0.5211406, 0.5211406, 0.5211405, 1)
-texture = ExtResource("2_olwjq")
-
-[node name="Sprite3D4" type="Sprite3D" parent="house" unique_id=1560799843]
-transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -1.0275862, 2.8971143, -10.823071)
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -1.8031557, 2.8971143, -10.823071)
 flip_h = true
 modulate = Color(0.5211406, 0.5211406, 0.5211405, 1)
 texture = ExtResource("2_olwjq")
@@ -255,7 +249,7 @@ metadata/_edit_lock_ = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5716949, 0.095952034, 9.120165)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="house/Desk/StaticBody3D" unique_id=15636345]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4435735, 0.63323975, -8.392048)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4435735, 0.63323975, -8.75832)
 shape = SubResource("BoxShape3D_vsfbm")
 
 [node name="blockbench_export" parent="house" unique_id=1832451925 instance=ExtResource("8_uf5uw")]
@@ -266,4 +260,4 @@ metadata/_edit_lock_ = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4040291, -0.22065711, -1.6113067)
 
 [node name="blockbench_export" parent="." unique_id=567270892 instance=ExtResource("9_74kf8")]
-transform = Transform3D(-0.011606172, 0, 0.6999037, 0, 0.7, 0, -0.6999037, 0, -0.011606172, 3.6712358, 1.4546602, 0.09749925)
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -2.1967142, 0.00496459, 3.2133298)

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cfbgxfikox3i3" path="res://character_body_3d.gd" id="1_hqtel"]
 [ext_resource type="Script" uid="uid://cmj6faudd8jr" path="res://spot_light_3d.gd" id="2_i3pqv"]
 [ext_resource type="Shader" uid="uid://bliwbc2bunt80" path="res://retro.gdshader" id="3_hqtel"]
+[ext_resource type="Script" uid="uid://d0q3yjvvuvyo8" path="res://ray_cast_3d.gd" id="3_sweqy"]
 [ext_resource type="Script" uid="uid://q76e50bws4t6" path="res://label.gd" id="4_sweqy"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_hqtel"]
@@ -66,6 +67,7 @@ far = 43.26
 [node name="RayCast3D" type="RayCast3D" parent="Player/Head/Camera3D" unique_id=1679071819]
 collide_with_areas = true
 collide_with_bodies = false
+script = ExtResource("3_sweqy")
 
 [node name="SpotLight3D" type="SpotLight3D" parent="Player/Head" unique_id=1796222616]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3070742, -0.40467405)

@@ -1,17 +1,38 @@
 [gd_scene format=3 uid="uid://bwuljohngg6jj"]
 
 [ext_resource type="PackedScene" uid="uid://dy8vosmgwb6hf" path="res://radio.gltf" id="1_flxc7"]
+[ext_resource type="Script" uid="uid://bjdjucsn0ynio" path="res://Interact.gd" id="2_543sh"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
-size = Vector3(5.0200195, 3.3985596, 4.7922363)
+size = Vector3(2.779419, 1.8739319, 1.8188477)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yf5fn"]
+size = Vector3(2.8855743, 1.3858643, 3.6293945)
 
 [node name="blockbench_export" unique_id=567270892 instance=ExtResource("1_flxc7")]
 
-[node name="Skeleton3D" parent="group3" parent_id_path=PackedInt32Array(1311628959) index="0" unique_id=352181991]
-bones/2/rotation = Quaternion(1.2246469e-16, 0, 0, 1)
+[node name="StaticBody3D" type="StaticBody3D" parent="group3" parent_id_path=PackedInt32Array(1311628959) index="0" unique_id=1044757335]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.375, -0.5, 0)
+disable_mode = 2
 
-[node name="Area3D" type="Area3D" parent="." index="2" unique_id=1661696180 groups=["interactable"]]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=1485374428]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18383789, 1.1992798, -1.5560429)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="group3/StaticBody3D" index="0" unique_id=1485374428 groups=["interactable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09295654, 1.0405426, -0.06934857)
 shape = SubResource("BoxShape3D_g4v7s")
+debug_fill = false
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="group3" parent_id_path=PackedInt32Array(1311628959) index="1" unique_id=732946974 node_paths=PackedStringArray("anim_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.375, -0.5, 0)
+disable_mode = 2
+collision_layer = 2
+script = ExtResource("2_543sh")
+anim_player = NodePath("../../AnimationPlayer")
+hold_duration = 2.0
+animation_name = "le crank"
+one_shot = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="group3/StaticBody3D2" index="0" unique_id=493458150 groups=["interactable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08167374, 0.5781304, -1.3138826)
+shape = SubResource("BoxShape3D_yf5fn")
+
+[node name="Skeleton3D" parent="group3" parent_id_path=PackedInt32Array(1311628959) index="2" unique_id=352181991]
+bones/2/rotation = Quaternion(1.2246469e-16, 0, 0, 1)
