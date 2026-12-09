@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bwuljohngg6jj"]
+
+[ext_resource type="PackedScene" uid="uid://dy8vosmgwb6hf" path="res://radio.gltf" id="1_flxc7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(5.0200195, 3.3985596, 4.7922363)
+
+[node name="blockbench_export" unique_id=567270892 instance=ExtResource("1_flxc7")]
+
+[node name="Skeleton3D" parent="group3" parent_id_path=PackedInt32Array(1311628959) index="0" unique_id=352181991]
+bones/2/rotation = Quaternion(1.2246469e-16, 0, 0, 1)
+
+[node name="Area3D" type="Area3D" parent="." index="2" unique_id=1661696180 groups=["interactable"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=1485374428]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18383789, 1.1992798, -1.5560429)
+shape = SubResource("BoxShape3D_g4v7s")

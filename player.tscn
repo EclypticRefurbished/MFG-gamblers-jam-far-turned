@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://cye1htijff85u"]
+
+[ext_resource type="Script" uid="uid://cfbgxfikox3i3" path="res://character_body_3d.gd" id="1_hqtel"]
+[ext_resource type="Script" uid="uid://cmj6faudd8jr" path="res://spot_light_3d.gd" id="2_i3pqv"]
+[ext_resource type="Shader" uid="uid://bliwbc2bunt80" path="res://retro.gdshader" id="3_hqtel"]
+[ext_resource type="Script" uid="uid://q76e50bws4t6" path="res://label.gd" id="4_sweqy"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_hqtel"]
+radius = 0.48236084
+height = 0.9647217
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sweqy"]
+sky_top_color = Color(0, 0, 0, 1)
+sky_horizon_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Sky" id="Sky_d0u6y"]
+sky_material = SubResource("ProceduralSkyMaterial_sweqy")
+
+[sub_resource type="Environment" id="Environment_2hs0m"]
+background_energy_multiplier = 0.0
+sky = SubResource("Sky_d0u6y")
+ambient_light_color = Color(0.24840015, 0.24840018, 0.24840015, 1)
+ambient_light_energy = 0.98
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_1jxqw"]
+exposure_multiplier = 0.248
+
+[sub_resource type="Compositor" id="Compositor_dw050"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2hs0m"]
+shader = ExtResource("3_hqtel")
+shader_parameter/target_resolution = Vector2(320, 240)
+shader_parameter/color_steps = 32.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_b26j0"]
+height = 2.6020508
+
+[node name="Node3D" type="Node3D" unique_id=1508638537]
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=392532081]
+script = ExtResource("1_hqtel")
+metadata/_edit_lock_ = true
+
+[node name="Head" type="MeshInstance3D" parent="Player" unique_id=721796097]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.119931, -0.060161352)
+mesh = SubResource("CapsuleMesh_hqtel")
+
+[node name="SpotLight3D2" type="SpotLight3D" parent="Player/Head" unique_id=1971107407 node_paths=PackedStringArray("target_node")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04368639, -0.09310806)
+light_energy = 1.95
+shadow_enabled = true
+spot_range = 12.560922
+script = ExtResource("2_i3pqv")
+target_node = NodePath("../Camera3D")
+follow_speed = 12.0
+
+[node name="Camera3D" type="Camera3D" parent="Player/Head" unique_id=606605121]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1985662, -0.40718412)
+environment = SubResource("Environment_2hs0m")
+attributes = SubResource("CameraAttributesPractical_1jxqw")
+compositor = SubResource("Compositor_dw050")
+current = true
+fov = 71.5
+far = 43.26
+
+[node name="RayCast3D" type="RayCast3D" parent="Player/Head/Camera3D" unique_id=1679071819]
+collide_with_areas = true
+collide_with_bodies = false
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Player/Head" unique_id=1796222616]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3070742, -0.40467405)
+visible = false
+light_color = Color(1.0845727, 1.0845727, 1.0845727, 1)
+light_energy = 0.6
+light_indirect_energy = 2.901
+light_volumetric_fog_energy = 0.0
+light_size = 0.079
+distance_fade_enabled = true
+distance_fade_begin = 0.0
+distance_fade_shadow = 315.48
+distance_fade_length = 113.78
+spot_range = 57.11342
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Player" unique_id=129373924]
+
+[node name="ColorRect" type="ColorRect" parent="Player/CanvasLayer" unique_id=1180676147]
+self_modulate = Color(1, 1, 1, 0.10980392)
+material = SubResource("ShaderMaterial_2hs0m")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = -5.0
+offset_right = 2.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.46229059, 0.46229059, 0.46229059, 1)
+
+[node name="Label" type="Label" parent="Player/CanvasLayer" unique_id=1556111717]
+offset_right = 40.0
+offset_bottom = 23.0
+script = ExtResource("4_sweqy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=1647032578]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03566742, 1.3541634, -0.03184426)
+shape = SubResource("CapsuleShape3D_b26j0")
